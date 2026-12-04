@@ -1,0 +1,381 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration Form</title>
+
+    <style>
+
+        /* 1. Universal Selector */
+        * {
+            box-sizing: border-box;
+        }
+
+        /* 2. Element Selector */
+        body {
+            background-color: rgb(40, 5, 20);
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            color: rgb(2, 2, 18);
+            text-align: center;
+        }
+
+        p {
+            text-align: center;
+            color: darkslategray;
+        }
+
+        /* 3. Class Selector */
+        .registration-form {
+            width: 70%;
+            margin: auto;
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        .section {
+            background-color: #f0f8ff;
+            border: 2px solid steelblue;
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        /* 4. Grouping Selector */
+        label, legend {
+            font-weight: bold;
+            color: darkblue;
+        }
+
+        input, textarea, select {
+            margin-top: 5px;
+        }
+
+        /* 5. Attribute Selector */
+        input[type="text"],
+        input[type="tel"],
+        input[type="email"],
+        input[type="password"],
+        input[type="date"],
+        input[type="url"],
+        input[type="file"],
+        textarea,
+        select {
+            padding: 9px;
+            border: 1px solid gray;
+            border-radius: 5px;
+        }
+
+        /* 6. ID Selector */
+        #fullname {
+            width: 60%;
+        }
+
+        #address {
+            resize: vertical;
+        }
+
+        #satisfaction {
+            cursor: pointer;
+        }
+
+        /* 7. Descendant Selector */
+        fieldset label {
+            color: darkslategray;
+        }
+
+        /* 8. Child Selector */
+        .section > legend {
+            font-size: 18px;
+            color: darkblue;
+        }
+
+        /* 9. Focus Pseudo-class */
+        input:focus,
+        textarea:focus,
+        select:focus {
+            background-color: lightyellow;
+            border: 2px solid blue;
+            outline: none;
+        }
+
+        /* 10. Hover Pseudo-class */
+        button:hover {
+            background-color: green;
+            color: white;
+        }
+
+        /* 11. Checked Pseudo-class */
+        input[type="radio"]:checked,
+        input[type="checkbox"]:checked {
+            accent-color: green;
+        }
+
+        /* 12. Button Styling */
+        button {
+            background-color: darkblue;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 8px;
+        }
+
+        /* 13. First-child Pseudo-class */
+        .section p:first-child {
+            color: blue;
+        }
+
+        /* 14. Last-child Pseudo-class */
+        .section label:last-child {
+            color: darkgreen;
+        }
+
+        /* 15. Responsive Design */
+        @media (max-width: 768px) {
+            .registration-form {
+                width: 100%;
+            }
+
+            input[type="text"],
+            input[type="tel"],
+            input[type="email"],
+            input[type="password"],
+            input[type="date"],
+            input[type="url"],
+            textarea,
+            select {
+                max-width: 100%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h1>STUDENT REGISTRATION FORM</h1>
+    <p>Please fill in the details below to register.</p>
+
+    <form class="registration-form" action="#" method="post">
+
+        <!-- Personal Information -->
+        <fieldset class="section">
+            <legend>Personal Information</legend>
+
+            <label for="fullname">Full Name:</label>
+            <input type="text" id="fullname" name="fullname"
+                   placeholder="Enter your full name" required>
+            <br><br>
+
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username"
+                   placeholder="Enter username" required>
+            <br><br>
+
+            <label for="phone">Phone Number:</label>
+            <input type="tel" id="phone" name="phone"
+                   placeholder="Enter phone number"
+                   pattern="[0-9]{10}" required>
+            <br><br>
+
+            <label for="email">Email Address:</label>
+            <input type="email" id="email" name="email"
+                   placeholder="Enter email" required>
+            <br><br>
+
+            <label for="dob">Date of Birth:</label>
+            <input type="date" id="dob" name="dob" required>
+            <br><br>
+
+            <label for="address">Address:</label><br>
+            <textarea id="address" name="address"
+                      rows="4" cols="35"
+                      placeholder="Enter your address"></textarea>
+            <br><br>
+
+            <label>Gender:</label>
+
+            <input type="radio" id="male" name="gender"
+                   value="Male" required>
+            <label for="male">Male</label>
+
+            <input type="radio" id="female" name="gender"
+                   value="Female">
+            <label for="female">Female</label>
+
+            <input type="radio" id="other" name="gender"
+                   value="Other">
+            <label for="other">Other</label>
+
+        </fieldset>
+
+        <!-- Account Information -->
+        <fieldset class="section">
+            <legend>Account Information</legend>
+
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password"
+                   placeholder="Enter password" required>
+            <br><br>
+
+            <label for="confirm">Confirm Password:</label>
+            <input type="password" id="confirm" name="confirm"
+                   placeholder="Confirm password" required>
+            <br><br>
+
+        </fieldset>
+
+        <!-- Technical Skills -->
+        <fieldset class="section">
+            <legend>Technical Skills</legend>
+
+            <input type="checkbox" id="html" name="skills" value="HTML">
+            <label for="html">HTML</label>
+
+            <input type="checkbox" id="css" name="skills" value="CSS">
+            <label for="css">CSS</label>
+
+            <input type="checkbox" id="javascript" name="skills" value="JavaScript">
+            <label for="javascript">JavaScript</label>
+
+            <input type="checkbox" id="java" name="skills" value="Java">
+            <label for="java">Java</label>
+
+            <input type="checkbox" id="python" name="skills" value="Python">
+            <label for="python">Python</label>
+
+            <input type="checkbox" id="csharp" name="skills" value="C#">
+            <label for="csharp">C#</label>
+
+        </fieldset>
+
+        <!-- Educational Information -->
+        <fieldset class="section">
+            <legend>Educational Information</legend>
+
+            <label for="state">Select State:</label><br>
+
+            <select id="state" name="state" required>
+                <option value="">-- Select State --</option>
+
+                <optgroup label="South Indian States">
+                    <option>Andhra Pradesh</option>
+                    <option>Telangana</option>
+                    <option>Tamil Nadu</option>
+                    <option>Karnataka</option>
+                    <option>Kerala</option>
+                </optgroup>
+
+                <optgroup label="Other States">
+                    <option>Maharashtra</option>
+                    <option>Gujarat</option>
+                    <option>Delhi</option>
+                </optgroup>
+            </select>
+
+            <br><br>
+
+            <label for="course">Select Course:</label><br>
+
+            <select id="course" name="course" required>
+                <option value="">-- Select Course --</option>
+
+                <optgroup label="Undergraduate">
+                    <option>B.Tech</option>
+                    <option>B.Sc</option>
+                    <option>BCA</option>
+                    <option>BBA</option>
+                </optgroup>
+
+                <optgroup label="Postgraduate">
+                    <option>M.Tech</option>
+                    <option>MCA</option>
+                    <option>MBA</option>
+                </optgroup>
+            </select>
+
+            <br><br>
+
+            <label for="qualification">Select Qualification:</label><br>
+
+            <select id="qualification" name="qualification" required>
+                <option value="">-- Select Qualification --</option>
+                <option>10th</option>
+                <option>Intermediate</option>
+                <option>Diploma</option>
+                <option>Graduation</option>
+                <option>Post Graduation</option>
+            </select>
+
+            <br><br>
+
+            <label for="languages">Known Languages:</label><br>
+
+            <select id="languages" name="languages" multiple size="4">
+                <option>English</option>
+                <option>Telugu</option>
+                <option>Hindi</option>
+                <option>Tamil</option>
+                <option>Kannada</option>
+            </select>
+
+            <br><br>
+
+            <label for="city">Select or Enter City:</label><br>
+
+            <input type="text" id="city" name="city"
+                   list="cities" placeholder="Enter your city">
+
+            <datalist id="cities">
+                <option value="Vijayawada">
+                <option value="Guntur">
+                <option value="Gudlavalleru">
+                <option value="Hyderabad">
+                <option value="Chennai">
+            </datalist>
+
+        </fieldset>
+
+        <!-- Additional Information -->
+        <fieldset class="section">
+            <legend>Additional Information</legend>
+
+            <label for="photo">Upload Photograph:</label>
+            <input type="file" id="photo" name="photo"
+                   accept="image/*">
+            <br><br>
+
+            <label for="website">Personal Website:</label>
+            <input type="url" id="website" name="website"
+                   placeholder="https://example.com">
+            <br><br>
+
+            <label for="satisfaction">Interest Level:</label>
+            <input type="range" id="satisfaction" name="interest"
+                   min="1" max="10">
+            <br><br>
+
+            <input type="checkbox" id="terms" name="terms"
+                   value="Accepted" required>
+            <label for="terms">I agree to the terms and conditions.</label>
+
+        </fieldset>
+
+        <!-- Buttons -->
+        <center>
+            <button type="submit">Register</button>
+            <button type="reset">Clear Form</button>
+        </center>
+
+    </form>
+
+</body>
+</html>
