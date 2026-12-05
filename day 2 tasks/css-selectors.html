@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Information</title>
+
+    <style>
+
+        /* 1. Universal Selector */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Body Styling */
+        body {
+            background-color: #eef3f8;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        /* 2. Element Selector */
+        p {
+            color: #444;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        /* 3. ID Selector */
+        #main-heading {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        /* 4. Class Selector */
+        .container {
+            width: 85%;
+            margin: auto;
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        /* 5. Grouping Selector */
+        h1, h2 {
+            color: #24527a;
+            margin-bottom: 15px;
+        }
+
+        /* 6. Descendant Selector */
+        .course-box p {
+            color: #555;
+            font-size: 15px;
+        }
+
+        /* 7. Child Selector */
+        .details > p {
+            background-color: #eaf2f8;
+            padding: 8px;
+            border-left: 3px solid #3498db;
+        }
+
+        /* 8. Adjacent Sibling Selector */
+        h2 + p {
+            color: #2874a6;
+            font-weight: bold;
+        }
+
+        /* 9. General Sibling Selector */
+        h2 ~ p {
+            font-size: 15px;
+        }
+
+        /* Course Cards */
+        .course-box {
+            background-color: #f8f9fa;
+            border: 1px solid #d5dce3;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 7px;
+        }
+
+        /* 10. Attribute Selector */
+        input[type="text"] {
+            border: 2px solid #3498db;
+            background-color: #f4faff;
+        }
+
+        /* Input Styling */
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        /* 11. Pseudo-class Selectors */
+
+        /* Hover */
+        button:hover {
+            background-color: #1b4f72;
+            cursor: pointer;
+        }
+
+        /* Focus */
+        input:focus {
+            outline: none;
+            border: 2px solid orange;
+        }
+
+        /* First Child */
+        li:first-child {
+            color: green;
+            font-weight: bold;
+        }
+
+        /* Last Child */
+        li:last-child {
+            color: red;
+        }
+
+        /* Nth Child */
+        li:nth-child(2) {
+            background-color: #d6eaf8;
+        }
+
+        /* Course List */
+        ul {
+            padding-left: 30px;
+            margin-bottom: 20px;
+        }
+
+        li {
+            padding: 8px;
+        }
+
+        /* 12. Pseudo-elements */
+
+        /* First Letter */
+        .description::first-letter {
+            font-size: 25px;
+            color: #e67e22;
+            font-weight: bold;
+        }
+
+        /* First Line */
+        .description::first-line {
+            color: #2874a6;
+        }
+
+        /* Before */
+        .course-box h2::before {
+            content: "★ ";
+            color: orange;
+        }
+
+        /* After */
+        .course-box h2::after {
+            content: " ✓";
+            color: green;
+        }
+
+        /* Link Styling */
+        a {
+            color: #2874a6;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Button Styling */
+        button {
+            background-color: #2874a6;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            color: gray;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Course Heading -->
+    <h1 id="main-heading">WELCOME TO OUR COURSE INFORMATION PAGE</h1>
+
+    <div class="container">
+
+        <!-- Course Introduction -->
+        <h1>Our Courses</h1>
+
+        <p class="description">
+            We provide different courses to help students
+            improve their technical knowledge and programming skills.
+            Students can choose courses based on their interests.
+        </p>
+
+        <!-- Course Details -->
+        <div class="course-box">
+
+            <h2>HTML and CSS</h2>
+
+            <p>
+                HTML is used to create webpages and CSS is used
+                to design and style webpages.
+            </p>
+
+            <p>
+                This course is useful for beginners who want
+                to learn web development.
+            </p>
+
+        </div>
+
+        <div class="course-box">
+
+            <h2>Java Programming</h2>
+
+            <p>
+                Java is a popular programming language used
+                to develop applications and software.
+            </p>
+
+            <p>
+                Students will learn basic concepts like variables,
+                loops, arrays and object-oriented programming.
+            </p>
+
+        </div>
+
+        <div class="course-box">
+
+            <h2>Python Programming</h2>
+
+            <p>
+                Python is an easy-to-learn programming language
+                used in web development, automation and data science.
+            </p>
+
+            <p>
+                This course covers basic Python programming concepts.
+            </p>
+
+        </div>
+
+        <!-- Course List -->
+        <h2>Available Courses</h2>
+
+        <ul>
+            <li>HTML and CSS</li>
+            <li>Java Programming</li>
+            <li>Python Programming</li>
+            <li>Database Management System</li>
+            <li>JavaScript Basics</li>
+        </ul>
+
+        <!-- Student Details -->
+        <h2>Student Details</h2>
+
+        <div class="details">
+
+            <p>Name: Praneeth Puppala</p>
+            <p>Department: electronics and communication engg</p>
+            <p>College: SRGEC</p>
+            <p>Location: Andhra Pradesh</p>
+
+        </div>
+
+        <!-- Registration Form -->
+        <h2>Course Registration</h2>
+
+        <form>
+
+            <label>Student Name:</label>
+            <input type="text" placeholder="Enter your name">
+
+            <label>Email Address:</label>
+            <input type="email" placeholder="Enter your email">
+
+            <label>Phone Number:</label>
+            <input type="tel" placeholder="Enter your phone number">
+
+            <label>Select Course:</label>
+
+            <select>
+                <option>Choose a course</option>
+                <option>HTML and CSS</option>
+                <option>Java Programming</option>
+                <option>Python Programming</option>
+            </select>
+
+            <button type="submit">Register Now</button>
+
+        </form>
+
+        <!-- Useful Link -->
+        <h2>Learn More</h2>
+
+        <p>
+            Visit
+            <a href="https://www.w3schools.com/"
+               target="_blank">
+                W3Schools
+            </a>
+            to learn more about web development.
+        </p>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Course Information Page | Created using HTML and CSS</p>
+    </footer>
+
+</body>
+</html>
