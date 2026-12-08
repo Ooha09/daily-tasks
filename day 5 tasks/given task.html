@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Table</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: rgb(230, 196, 173);
+            text-align: center;
+            padding: 30px;
+        }
+
+        h1 {
+            color: rgb(0, 139, 72);
+        }
+
+        input {
+            width: 300px;
+            padding: 12px;
+            margin: 20px;
+            border: 2px solid rgb(0, 139, 28);
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        table {
+            width: 90%;
+            margin: auto;
+            border-collapse: collapse;
+            background-color: white;
+        }
+
+        th, td {
+            border: 2px solid rgb(0, 0, 0);
+            padding: 15px;
+        }
+
+        th {
+            background-color: darkblue;
+            color: white;
+        }
+
+        tr:hover {
+            background-color: rgb(224, 238, 255);
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>student details</h1>
+
+    <!-- Search Box -->
+    <input type="text" id="search"
+    placeholder="Search anything in table..."
+    onkeyup="searchTable()">
+
+    <!-- Table -->
+    <table id="myTable">
+
+        <tr>
+            <th>S.No</th>
+            <th>Language</th>
+            <th>Type</th>
+            <th>Year</th>
+            <th>Developer</th>
+        </tr>
+
+        <tr>
+            <td>1</td>
+            <td>Python</td>
+            <td>High Level</td>
+            <td>1991</td>
+            <td>Guido van Rossum</td>
+        </tr>
+
+        <tr>
+            <td>2</td>
+            <td>Java</td>
+            <td>High Level</td>
+            <td>1995</td>
+            <td>James Gosling</td>
+        </tr>
+
+        <tr>
+            <td>3</td>
+            <td>C</td>
+            <td>Procedural</td>
+            <td>1972</td>
+            <td>Dennis Ritchie</td>
+        </tr>
+
+        <tr>
+            <td>4</td>
+            <td>C++</td>
+            <td>Object Oriented</td>
+            <td>1985</td>
+            <td>Bjarne Stroustrup</td>
+        </tr>
+
+        <tr>
+            <td>5</td>
+            <td>JavaScript</td>
+            <td>Scripting</td>
+            <td>1995</td>
+            <td>Brendan Eich</td>
+        </tr>
+
+    </table>
+
+    <script>
+
+        function searchTable() {
+
+            // Get search input
+            let input = document.getElementById("search");
+
+            let filter = input.value.toLowerCase();
+
+            // Get table
+            let table = document.getElementById("myTable");
+
+            // Get all rows
+            let rows = table.getElementsByTagName("tr");
+
+            // Loop through rows (skip heading)
+            for (let i = 1; i < rows.length; i++) {
+
+                // Get all cells in current row
+                let cells = rows[i].getElementsByTagName("td");
+
+                let found = false;
+
+                // Check every column
+                for (let j = 0; j < cells.length; j++) {
+
+                    let text = cells[j].innerText.toLowerCase();
+
+                    if (text.includes(filter)) {
+
+                        found = true;
+                        break;
+
+                    }
+                }
+
+                // Display matching row
+                if (found) {
+
+                    rows[i].style.display = "";
+
+                } else {
+
+                    rows[i].style.display = "none";
+
+                }
+            }
+        }
+
+    </script>
+
+</body>
+</html>
