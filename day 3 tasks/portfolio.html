@@ -1,0 +1,559 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+
+    <style>
+
+        /* Universal Selector */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        /* Element Selector */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            color: #333333;
+        }
+
+        h1, h2, h3 {
+            font-family: Arial, sans-serif;
+        }
+
+        p {
+            font-size: 16px;
+            line-height: 1.7;
+            word-spacing: 2px;
+            color: #555555;
+        }
+
+        /* Header Section */
+        header {
+            background-color: #263b5e;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 4px solid #5dade2;
+        }
+
+        header h1 {
+            color: white;
+            font-size: 28px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px #111111;
+        }
+
+        header p {
+            color: #d6eaf8;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background-color: #34495e;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+            margin: 5px 15px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        /* Pseudo-class Selector */
+        nav a:hover {
+            color: #85c1e9;
+            text-decoration: underline;
+        }
+
+        /* Main Section */
+        .home {
+            text-align: center;
+            padding: 65px 20px;
+            background-color: #d6eaf8;
+            animation: appear 1.5s ease;
+        }
+
+        .home h2 {
+            color: #263b5e;
+            font-size: 30px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .home h3 {
+            color: #2874a6;
+            margin-bottom: 15px;
+            font-size: 21px;
+        }
+
+        .home p {
+            max-width: 700px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .home button {
+            background-color: #263b5e;
+            color: white;
+            padding: 12px 25px;
+            margin-top: 20px;
+            border: 2px solid #263b5e;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .home button:hover {
+            background-color: white;
+            color: #263b5e;
+            transform: scale(1.05);
+        }
+
+        /* Common Section Styling */
+        section {
+            padding: 40px 8%;
+            margin: 20px auto;
+        }
+
+        .heading {
+            color: #263b5e;
+            text-align: center;
+            font-size: 25px;
+            margin-bottom: 25px;
+            text-decoration: underline;
+            text-decoration-color: #5dade2;
+            text-underline-offset: 7px;
+        }
+
+        /* About Section */
+        #about {
+            background-color: white;
+            border: 1px solid #dddddd;
+            border-radius: 8px;
+            box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        #about p {
+            text-indent: 30px;
+            text-align: justify;
+            margin-bottom: 12px;
+        }
+
+        .highlight {
+            color: #2874a6;
+            font-weight: bold;
+            font-style: italic;
+        }
+
+        /* Skills Section */
+        #skills {
+            background-color: #eaf2f8;
+            border: 2px solid #d4e6f1;
+            border-radius: 8px;
+        }
+
+        .skills-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .skill {
+            background-color: white;
+            width: 180px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #bfc9ca;
+            border-radius: 6px;
+            margin: 5px;
+            transition: 0.3s;
+        }
+
+        .skill h3 {
+            color: #2874a6;
+            font-size: 18px;
+        }
+
+        .skill:hover {
+            background-color: #d6eaf8;
+            transform: translateY(-5px);
+            border-color: #2874a6;
+        }
+
+        /* Education Section */
+        #education {
+            background-color: white;
+            border: 1px solid #dddddd;
+            border-radius: 8px;
+        }
+
+        .education-box {
+            padding: 20px;
+            background-color: #f4f6f9;
+            border-left: 5px solid #2874a6;
+            margin-bottom: 15px;
+        }
+
+        .education-box h3 {
+            color: #263b5e;
+            margin-bottom: 10px;
+        }
+
+        .education-box p {
+            margin: 5px 0;
+        }
+
+        /* Projects Section */
+        #projects {
+            background-color: #eaf2f8;
+            border-radius: 8px;
+        }
+
+        .project-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .project {
+            background-color: white;
+            padding: 20px;
+            border: 1px solid #cccccc;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .project h3 {
+            color: #2874a6;
+            margin-bottom: 10px;
+        }
+
+        .project p {
+            text-align: justify;
+        }
+
+        .project:hover {
+            box-shadow: 0px 5px 12px rgba(0, 0, 0, 0.15);
+            transform: translateY(-5px);
+        }
+
+        /* Contact Section */
+        #contact {
+            background-color: white;
+            text-align: center;
+            border: 1px solid #dddddd;
+            border-radius: 8px;
+        }
+
+        .contact-info {
+            background-color: #f4f6f9;
+            padding: 20px;
+            border: 1px dashed #2874a6;
+            border-radius: 8px;
+            max-width: 500px;
+            margin: auto;
+        }
+
+        .contact-info p {
+            margin: 10px;
+            text-align: center;
+        }
+
+        .contact-info a {
+            color: #2874a6;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        /* Child Selector */
+        .contact-info > h3 {
+            color: #263b5e;
+            margin-bottom: 10px;
+        }
+
+        /* Descendant Selector */
+        .project p {
+            font-size: 15px;
+        }
+
+        /* Adjacent Sibling Selector */
+        h2 + p {
+            margin-top: 10px;
+        }
+
+        /* Attribute Selector */
+        a[href^="tel"] {
+            color: #2874a6;
+        }
+
+        /* Pseudo-element Selector */
+        .heading::after {
+            content: "";
+            display: block;
+            height: 3px;
+            width: 50px;
+            background-color: #5dade2;
+            margin: 10px auto;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #263b5e;
+            padding: 20px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        footer p {
+            color: white;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        /* Animation */
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+
+            header h1 {
+                font-size: 20px;
+            }
+
+            nav a {
+                margin: 5px;
+                font-size: 14px;
+            }
+
+            .home h2 {
+                font-size: 23px;
+            }
+
+            section {
+                padding: 25px 5%;
+            }
+
+            .skill {
+                width: 100%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>My Portfolio</h1>
+        <p>Welcome to my personal website</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <!-- Home Section -->
+    <section class="home" id="home">
+
+        <h2>Hello, I'm Praneeth</h2>
+
+        <h3>PUPPALA OOHA PRANEETH KRISHNA SAI</h3>
+
+        <p>
+            I am a student who is interested in technology,
+            programming and web development. I like learning
+            new things and improving my technical skills.
+            I always try to learn something new every day.
+        </p>
+
+        <button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+            Contact Me
+        </button>
+
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+
+        <h2 class="heading">About Me</h2>
+
+        <p>
+            My name is <span class="highlight">PUPPALA OOHA PRANEETH KRISHNA SAI</span>.
+            I am a student with an interest in computer science
+            and web development.
+        </p>
+
+        <p>
+            I am currently learning HTML, CSS and JavaScript.
+            I enjoy creating simple webpages and understanding
+            how websites work.
+        </p>
+
+        <p>
+            My goal is to improve my knowledge, gain practical
+            experience and become a good software developer.
+        </p>
+
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+
+        <h2 class="heading">My Skills</h2>
+
+        <div class="skills-container">
+
+            <div class="skill">
+                <h3>HTML</h3>
+                <p>Basic Web Structure</p>
+            </div>
+
+            <div class="skill">
+                <h3>CSS</h3>
+                <p>Webpage Designing</p>
+            </div>
+
+            <div class="skill">
+                <h3>JavaScript</h3>
+                <p>Programming Basics</p>
+            </div>
+
+            <div class="skill">
+                <h3>Java</h3>
+                <p>Basic Programming</p>
+            </div>
+
+            <div class="skill">
+                <h3>Python</h3>
+                <p>Programming Fundamentals</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+
+        <h2 class="heading">My Education</h2>
+
+        <div class="education-box">
+
+            <h3>Academic Information</h3>
+
+            <p><b>Name:</b> PUPPALA OOHA PRANEETH KRISHNA SAI</p>
+
+            <p><b>Qualification:</b> Student</p>
+
+            <p><b>Interested Field:</b> computer science </p>
+
+            <p><b>Currently Learning:</b> HTML, CSS and JavaScript</p>
+
+        </div>
+
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+
+        <h2 class="heading">My Projects</h2>
+
+        <div class="project-container">
+
+            <div class="project">
+                <h3>Student Profile</h3>
+                <p>
+                    Created a simple student profile webpage
+                    using HTML and CSS.
+                </p>
+            </div>
+
+            <div class="project">
+                <h3>Registration Form</h3>
+                <p>
+                    Designed a student registration form
+                    using HTML form elements.
+                </p>
+            </div>
+
+            <div class="project">
+                <h3>My Portfolio</h3>
+                <p>
+                    Created my personal portfolio website
+                    using different CSS properties.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+
+        <h2 class="heading">Contact Me</h2>
+
+        <div class="contact-info">
+
+            <h3>My Contact Details</h3>
+
+            <p>
+                <b>Name:</b> PUPPALA OOHA PRANEETH KRISHNA SAI
+            </p>
+
+            <p>
+                <b>Phone:</b>
+                <a href="tel:8019777252">8019777252</a>
+            </p>
+
+            <p>
+                Feel free to contact me.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+
+        <p>© 2026 My Portfolio | Created by Praneeth</p>
+
+        <p>Thank you for visiting my website!</p>
+
+    </footer>
+
+</body>
+</html>
