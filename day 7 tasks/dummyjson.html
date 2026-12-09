@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DummyJSON Product Details</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            margin: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: darkblue;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: darkblue;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #e6e6e6;
+        }
+
+        img {
+            width: 70px;
+            height: 70px;
+            object-fit: contain;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>DummyJSON Product Details</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Discount Percentage</th>
+                <th>Price</th>
+                <th>Category</th>
+                <th>Brand</th>
+                <th>Thumbnail</th>
+            </tr>
+        </thead>
+
+        <tbody id="productData">
+            <tr>
+                <td colspan="7">Loading Products...</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <script>
+        const apiURL = "https://dummyjson.com/products";
+
+        async function getProducts() {
+            try {
+                // Fetch data from DummyJSON
+                const response = await fetch(apiURL);
+
+                if (!response.ok) {
+                    throw new Error("Failed to fetch data");
+                }
+
+                // Convert response into JSON
+                const data = await response.json();
+
+                // Get products
+                const products = data.products;
+
+                // Select table body
+                const tableBody = document.getElementById("productData");
+
+                tableBody.innerHTML = "";
+
+                // Display product details
+                products.forEach(product => {
+
+                    const row = document.createElement("tr");
+
+                    row.innerHTML = `
+                        <td>${product.title}</td>
+                        <td>${product.description}</td>
+                        <td>${product.discountPercentage}%</td>
+                        <td>$${product.price}</td>
+                        <td>${product.category}</td>
+                        <td>${product.brand || "N/A"}</td>
+                        <td>
+                            <img src="${product.thumbnail}"
+                                 alt="${product.title}">
+                        </td>
+                    `;
+
+                    tableBody.appendChild(row);
+
+                });
+
+            } catch (error) {
+                console.log("Error:", error);
+
+                document.getElementById("productData").innerHTML =
+                    '<tr><td colspan="7">Unable to load products</td></tr>';
+            }
+        }
+
+        // Call function
+        getProducts();
+
+    </script>
+
+</body>
+</html>
