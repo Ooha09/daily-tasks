@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            width: 100%;
+            max-width: 550px;
+            padding: 45px 35px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .welcome {
+            color: #667eea;
+            margin-bottom: 25px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .details {
+            background: #f4f5ff;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: left;
+            margin-bottom: 25px;
+            line-height: 2.2;
+        }
+
+        .details p {
+            color: #444;
+            font-size: 16px;
+            overflow-wrap: anywhere;
+        }
+
+        button {
+            padding: 13px 35px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #c0392b;
+        }
+
+        #message {
+            margin-top: 15px;
+            color: green;
+        }
+
+        @media(max-width: 480px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Home Page</h1>
+
+        <p class="welcome" id="welcomeMessage">
+            Welcome!
+        </p>
+
+        <div class="details">
+
+            <p id="userName"></p>
+
+            <p id="userUsername"></p>
+
+            <p id="userEmail"></p>
+
+        </div>
+
+        <button id="logoutButton" onclick="logout()">
+            Logout
+        </button>
+
+        <p id="message"></p>
+
+    </div>
+
+    <script src="js/home.js"></script>
+
+</body>
+</html>
