@@ -1,0 +1,622 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Personal Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f4f7fc;
+            color: #222;
+            overflow-x: hidden;
+        }
+
+        .header {
+            background-color: #172554;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .navbar {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 22px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover {
+            color: #38bdf8;
+        }
+
+        .profile {
+            min-height: 450px;
+            padding: 60px 10%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            background-color: #e0f2fe;
+            background-image: linear-gradient(120deg, #e0f2fe, #f4f7fc);
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-attachment: scroll;
+        }
+
+        .profile-image img {
+            width: 250px;
+            height: 250px;
+            object-fit: cover;
+            border: 5px solid #172554;
+            border-radius: 50%;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .profile-content {
+            max-width: 550px;
+            flex-grow: 1;
+            flex-shrink: 1;
+            position: relative;
+        }
+
+        .profile-content h1 {
+            font-size: 32px;
+            margin-bottom: 12px;
+            color: #172554;
+        }
+
+        .profile-content h1 span,
+        .heading span {
+            color: #0284c7;
+        }
+
+        .profile-content h3 {
+            font-size: 19px;
+            color: #0369a1;
+            margin-bottom: 15px;
+            position: static;
+        }
+
+        .profile-content p {
+            font-size: 16px;
+            line-height: 1.7;
+            font-style: normal;
+            margin-bottom: 22px;
+            text-align: justify;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #172554;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #0284c7;
+            transform: translateY(-4px) scale(1.05);
+        }
+
+        .section {
+            padding: 65px 8%;
+        }
+
+        .heading {
+            text-align: center;
+            font-size: 30px;
+            margin-bottom: 35px;
+            color: #172554;
+            font-weight: 700;
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: auto auto;
+            row-gap: 20px;
+            column-gap: 20px;
+        }
+
+        .skill-box {
+            background-color: white;
+            padding: 25px;
+            text-align: center;
+            border: 2px solid #bfdbfe;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .skill-box:nth-child(even) {
+            background-color: #e0f2fe;
+            border-color: #7dd3fc;
+        }
+
+        .skill-box h3 {
+            color: #0369a1;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .skill-box p {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .skill-box:hover {
+            transform: translateY(-8px);
+            border-color: #0284c7;
+        }
+
+        .skill-box:nth-child(2):hover {
+            transform: skew(-3deg);
+        }
+
+        .skill-box:nth-child(4):hover {
+            transform: rotate(2deg);
+        }
+
+        .projects {
+            background-color: #eaf1fa;
+        }
+
+        .projects-container {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .project-card {
+            background-color: white;
+            padding: 28px;
+            margin: 5px;
+            border: 2px solid #dbeafe;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            flex: 1 1 250px;
+            max-width: 350px;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .project-card h3 {
+            color: #0369a1;
+            font-size: 21px;
+            margin-bottom: 15px;
+        }
+
+        .project-card p {
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+        }
+
+        .project-card::after {
+            content: "";
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 10px;
+            height: 10px;
+            background-color: #38bdf8;
+            border-radius: 50%;
+        }
+
+        .project-btn {
+            display: inline;
+            color: #0284c7;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .project-btn:hover {
+            text-decoration: underline;
+        }
+
+        .achievement-container {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .achievement-box {
+            position: relative;
+            background-color: #dbeafe;
+            padding: 22px;
+            border-left: 5px solid #0284c7;
+            border-radius: 7px;
+            overflow: hidden;
+            overflow-x: auto;
+            overflow-y: hidden;
+        }
+
+        .achievement-box h3 {
+            font-size: 19px;
+            color: #172554;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-style: italic;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .achievement-box p {
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .contact {
+            background-color: #172554;
+            color: white;
+            text-align: center;
+        }
+
+        .contact .heading {
+            color: white;
+        }
+
+        .contact-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-container p {
+            font-size: 16px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .social-links a {
+            display: inline-block;
+            color: #38bdf8;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 10px 15px;
+            border: 1px solid #38bdf8;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: #38bdf8;
+            color: #172554;
+            transform: scale(1.1);
+        }
+
+        .footer {
+            position: relative;
+            background-color: #0f172a;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .hidden-element {
+            display: none;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+
+            100% {
+                transform: translateY(0);
+            }
+        }
+
+        body::after {
+            content: "Welcome!";
+            position: fixed;
+            bottom: 15px;
+            right: 15px;
+            background-color: #0284c7;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            z-index: 200;
+        }
+
+        @media screen and (max-width: 900px) {
+            .header {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            .skills-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .profile {
+                padding: 45px 6%;
+            }
+        }
+
+        @media screen and (max-width: 600px) {
+            .header {
+                padding: 18px 5%;
+            }
+
+            .navbar {
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .navbar a {
+                font-size: 13px;
+            }
+
+            .profile {
+                flex-direction: column;
+                text-align: center;
+                padding: 40px 6%;
+            }
+
+            .profile-image img {
+                width: 190px;
+                height: 190px;
+            }
+
+            .profile-content h1 {
+                font-size: 25px;
+            }
+
+            .profile-content p {
+                text-align: center;
+            }
+
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
+
+            .projects-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .project-card {
+                width: 100%;
+            }
+
+            .heading {
+                font-size: 25px;
+            }
+
+            .section {
+                padding: 45px 6%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <h2 class="logo">My Portfolio</h2>
+
+        <nav class="navbar">
+            <a href="#home">Home</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#achievements">Achievements</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section class="profile" id="home">
+
+        <div class="profile-image">
+            <img src="profile.jpg"
+                 alt="My Profile Picture"
+                 onerror="this.src='https://1drv.ms/i/c/da4550f31cd31f69/IQBpH9Mc81BFIIDanwAAAAAAAf3_ZsSs2Bw-XkhlYusj-oE?e=YjsaN3'">
+        </div>
+
+        <div class="profile-content">
+            <h1>Hello, I'm <span>Ooha Praneeth krishna sai.p</span></h1>
+
+            <h3>Student | Web Developer | Programmer</h3>
+
+            <p>
+                I am an enthusiastic engineering student interested
+                in web development and programming. I enjoy learning
+                new technologies and developing creative projects.
+                My goal is to improve my technical skills and become
+                a successful software developer.
+            </p>
+
+            <a href="#contact" class="btn">Contact Me</a>
+        </div>
+
+    </section>
+
+    <section class="skills section" id="skills">
+
+        <h2 class="heading">My <span>Skills</span></h2>
+
+        <div class="skills-container">
+
+            <div class="skill-box">
+                <h3>HTML</h3>
+                <p>Creating webpage structures.</p>
+            </div>
+
+            <div class="skill-box">
+                <h3>CSS</h3>
+                <p>Designing attractive webpages.</p>
+            </div>
+
+            <div class="skill-box">
+                <h3>JavaScript</h3>
+                <p>Adding functionality to websites.</p>
+            </div>
+
+            <div class="skill-box">
+                <h3>Java</h3>
+                <p>Understanding object-oriented programming.</p>
+            </div>
+
+            <div class="skill-box">
+                <h3>Python</h3>
+                <p>Writing simple and effective programs.</p>
+            </div>
+
+            <div class="skill-box">
+                <h3>TypeScript</h3>
+                <p>Developing type-safe applications.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="projects section" id="projects">
+
+        <h2 class="heading">My <span>Projects</span></h2>
+
+        <div class="projects-container">
+
+            <div class="project-card">
+                <h3>Personal Portfolio</h3>
+                <p>
+                    A responsive personal portfolio website
+                    developed using HTML and CSS.
+                </p>
+                <a href="#contact" class="project-btn">View Details</a>
+            </div>
+
+            <div class="project-card">
+                <h3>Student Management</h3>
+                <p>
+                    A student information application using
+                    JavaScript to manage student records.
+                </p>
+                <a href="#contact" class="project-btn">View Details</a>
+            </div>
+
+            <div class="project-card">
+                <h3>Product Display Page</h3>
+                <p>
+                    A product display webpage that fetches
+                    product details using a public API.
+                </p>
+                <a href="#contact" class="project-btn">View Details</a>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="achievements section" id="achievements">
+
+        <h2 class="heading">My <span>Achievements</span></h2>
+
+        <div class="achievement-container">
+
+            <div class="achievement-box">
+                <h3>01. Technical Learning</h3>
+                <p>
+                    Successfully learned the fundamentals
+                    of HTML, CSS, JavaScript and Java.
+                </p>
+            </div>
+
+            <div class="achievement-box">
+                <h3>02. Project Development</h3>
+                <p>
+                    Developed practical projects to improve
+                    programming and problem-solving skills.
+                </p>
+            </div>
+
+            <div class="achievement-box">
+                <h3>03. Continuous Improvement</h3>
+                <p>
+                    Participated in technical learning activities
+                    and continuously improved my knowledge.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="contact section" id="contact">
+
+        <h2 class="heading">Contact <span>Me</span></h2>
+
+        <div class="contact-container">
+
+            <p><strong>Email:</strong> praneethpuppala09@gmail.com</p>
+
+            <p><strong>Phone:</strong> +91 8019777252</p>
+
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/ooha-praneeth-krishna-sai-puppala-2b999b312?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank">LinkedIn</a>
+                <a href="https://github.com/Ooha09/daily-tasks.git" target="_blank">GitHub</a>
+                <a href="https://www.instagram.com/praneeth_2209?evlk=bHdhZjVwcHRndXE3" target="_blank">Instagram</a>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>© 2026 Ooha Praneeth | All Rights Reserved</p>
+    </footer>
+
+</body>
+</html>
