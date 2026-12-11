@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>User Management Dashboard</title>
+
+    <!-- External CSS File -->
+    <link rel="stylesheet" href="./style.css">
+
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Header Section -->
+        <header class="header">
+
+            <div>
+                <h1>User Management Dashboard</h1>
+                <p>Manage and view user information easily</p>
+            </div>
+
+            <button id="refreshBtn" class="refresh-btn">
+                ↻ Refresh Data
+            </button>
+
+        </header>
+
+
+        <!-- Statistics Section -->
+        <section class="stats-container">
+
+            <div class="stat-card">
+                <h3>Total Users</h3>
+                <p id="totalUsers">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Male Users</h3>
+                <p id="maleUsers">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Female Users</h3>
+                <p id="femaleUsers">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Departments</h3>
+                <p id="totalDepartments">0</p>
+            </div>
+
+        </section>
+
+
+        <!-- Department Statistics -->
+        <section class="department-section">
+
+            <h2>Department-wise User Count</h2>
+
+            <div id="departmentStats" class="department-stats"></div>
+
+        </section>
+
+
+        <!-- Search and Filter Section -->
+        <section class="controls">
+
+            <!-- Search -->
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search by first name or last name..."
+            >
+
+            <!-- Gender Filter -->
+            <select id="genderFilter">
+
+                <option value="">All Genders</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+
+            </select>
+
+
+            <!-- Age Filter -->
+            <select id="ageFilter">
+
+                <option value="">All Ages</option>
+                <option value="above">Above 30</option>
+                <option value="below">Below 30</option>
+
+            </select>
+
+
+            <!-- Department Filter -->
+            <select id="departmentFilter">
+
+                <option value="">All Departments</option>
+
+            </select>
+
+
+            <!-- Sorting -->
+            <select id="sortFilter">
+
+                <option value="">Sort Users</option>
+                <option value="nameAsc">First Name A-Z</option>
+                <option value="nameDesc">First Name Z-A</option>
+                <option value="ageAsc">Age: Low to High</option>
+                <option value="ageDesc">Age: High to Low</option>
+
+            </select>
+
+        </section>
+
+
+        <!-- User List Heading -->
+        <div class="result-heading">
+
+            <h2>Users List</h2>
+
+            <p id="resultCount">Loading users...</p>
+
+        </div>
+
+
+        <!-- Loading Message -->
+        <p id="loadingMessage" class="message">
+            Loading users...
+        </p>
+
+
+        <!-- Error Message -->
+        <p id="errorMessage" class="error"></p>
+
+
+        <!-- User Cards Will Be Displayed Here -->
+        <section id="userContainer" class="user-container">
+
+        </section>
+
+
+        <!-- Pagination Section -->
+        <div class="pagination">
+
+            <button id="prevBtn" disabled>
+                Previous
+            </button>
+
+            <span id="pageInfo">Page 1</span>
+
+            <button id="nextBtn" disabled>
+                Next
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- User Details Modal -->
+    <div id="userModal" class="modal">
+
+        <div class="modal-content">
+
+            <button id="closeModal" class="close-btn">
+                &times;
+            </button>
+
+            <h2>User Details</h2>
+
+            <div id="modalBody"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- External JavaScript File -->
+    <script src="./script.js"></script>
+
+</body>
+
+</html>
