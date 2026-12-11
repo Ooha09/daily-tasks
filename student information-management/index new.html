@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Information Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <h2>Student Management System</h2>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#student">Student Details</a>
+            <a href="#features">Features</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>Student Information Management</h1>
+        <p>Manage student information using JavaScript fundamentals</p>
+        <a href="#student" class="btn">View Student Details</a>
+    </section>
+
+    <section class="student-section" id="student">
+        <h2>Student Information</h2>
+
+        <div class="student-card">
+            <div class="student-icon">🎓</div>
+
+            <h3 id="studentName">Student Name</h3>
+
+            <p><strong>Roll Number:</strong> <span id="rollNumber"></span></p>
+            <p><strong>Department:</strong> <span id="department"></span></p>
+            <p><strong>College:</strong> <span id="college"></span></p>
+            <p><strong>Email:</strong> <span id="email"></span></p>
+            <p><strong>Course:</strong> <span id="course"></span></p>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <h2>JavaScript Fundamentals</h2>
+
+        <div class="feature-container">
+
+            <div class="feature-card">
+                <h3>01. JavaScript Tokens</h3>
+                <p>Identifiers, keywords, literals, operators and separators.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>02. Variables</h3>
+                <p>Understanding var, let, const and reassignment.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>03. Hoisting</h3>
+                <p>Understanding variable hoisting using var, let and const.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>04. Data Types</h3>
+                <p>Number, String, Boolean, Null, Undefined, BigInt, Symbol and Object.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>05. Array Methods</h3>
+                <p>Working with student names using 16 array built-in methods.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="array-section">
+        <h2>Student Names</h2>
+        <p>Student records manipulated using JavaScript array methods.</p>
+
+        <div class="array-box" id="studentList"></div>
+
+        <button class="btn" onclick="showStudentNames()">
+            Display Student Names
+        </button>
+
+        <p class="note">
+            Open the browser console using F12 to view all JavaScript demonstrations.
+        </p>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2>Contact Information</h2>
+        <p>Email: student@example.com</p>
+        <p>Department: Electronics and Communication Engineering</p>
+    </section>
+
+    <footer>
+        <p>© 2026 Student Information Management | Created using HTML, CSS and JavaScript</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
