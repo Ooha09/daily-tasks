@@ -1,0 +1,55 @@
+"use strict";
+class Person {
+    name;
+    constructor(name) {
+        this.name = name;
+    }
+    displayName() {
+        console.log("Name:", this.name);
+    }
+}
+class Student extends Person {
+    course;
+    constructor(name, course) {
+        super(name);
+        this.course = course;
+    }
+    study() {
+        console.log(this.name, "is studying", this.course);
+    }
+}
+class Employee extends Person {
+    salary;
+    constructor(name, salary) {
+        super(name);
+        this.salary = salary;
+    }
+    work() {
+        console.log(this.name, "is working.");
+        console.log("Salary:", this.salary);
+    }
+}
+class ResearchStudent extends Student {
+    researchTopic;
+    constructor(name, course, researchTopic) {
+        super(name, course);
+        this.researchTopic = researchTopic;
+    }
+    conductResearch() {
+        console.log("Research Topic:", this.researchTopic);
+    }
+}
+console.log("Hybrid Inheritance Output");
+const student = new Student("Praneeth", "Computer Science");
+const employee = new Employee("Ramesh", 30000);
+const researcher = new ResearchStudent("Kiran", "Computer Science", "Artificial Intelligence");
+console.log("\nStudent Details");
+student.displayName();
+student.study();
+console.log("\nEmployee Details");
+employee.displayName();
+employee.work();
+console.log("\nResearch Student Details");
+researcher.displayName();
+researcher.study();
+researcher.conductResearch();
