@@ -1,0 +1,38 @@
+
+.students-container {
+  padding: 35px;
+  text-align: center;
+  min-height: 450px;
+}
+
+.students-container h1 {
+  color: #1e3a8a;
+}
+
+.filter-buttons {
+  margin: 25px 0;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.filter-buttons a {
+  background-color: #1e3a8a;
+  color: white;
+  padding: 10px 22px;
+  border-radius: 5px;
+  text-decoration: none;
+}
+
+.filter-buttons a:hover {
+  background-color: #2563eb;
+}
+
+.student-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 30px;
+}

@@ -1,0 +1,23 @@
+
+<div class="students-container">
+  <h2>Our Students</h2>
+  <p>Explore our students by department.</p>
+
+  <div class="filter-buttons">
+    <a routerLink="/students">All</a>
+    <a routerLink="/students" [queryParams]="{department: 'CSE'}">CSE</a>
+    <a routerLink="/students" [queryParams]="{department: 'ECE'}">ECE</a>
+    <a routerLink="/students" [queryParams]="{department: 'IT'}">IT</a>
+  </div>
+
+  <div class="student-list">
+    <app-student-card
+      *ngFor="let student of filteredStudents"
+      [student]="student">
+    </app-student-card>
+  </div>
+
+  <p *ngIf="filteredStudents.length === 0">
+    No students found in this department.
+  </p>
+</div>

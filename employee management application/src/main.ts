@@ -5,6 +5,7 @@ import { Manager as Mgr } from "./models/manager"; // named import (alias)
 import { EmployeeService } from "./services/employeeservice";
 
 // ---- Primitive types ----
+
 const companyName: string = "TechNova Solutions";
 const totalDepartments: number = 2;
 const isHiring: boolean = true;

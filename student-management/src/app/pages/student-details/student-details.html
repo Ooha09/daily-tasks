@@ -1,0 +1,49 @@
+
+<div class="details-container" *ngIf="student; else notFound">
+
+  <h1>Student Details</h1>
+
+  <div class="details-card">
+
+    <img
+      [src]="student.profilepic"
+      [alt]="student.name"
+    >
+
+    <h2>{{ student.name }}</h2>
+
+    <p><strong>Student ID:</strong> {{ student.id }}</p>
+
+    <p><strong>Roll Number:</strong> {{ student.rollno }}</p>
+
+    <p><strong>Department:</strong> {{ student.department }}</p>
+
+    <p><strong>College:</strong> {{ student.college }}</p>
+
+    <p><strong>Email:</strong> {{ student.email }}</p>
+
+    <p><strong>Phone:</strong> {{ student.phoneno }}</p>
+
+    <p><strong>Address:</strong> {{ student.address }}</p>
+
+    <p><strong>Skills:</strong> {{ student.skills.join(', ') }}</p>
+
+    <p><strong>Result:</strong> {{ student.result }}</p>
+
+    <a routerLink="/students" class="back-btn">
+      Back to Students
+    </a>
+
+  </div>
+
+</div>
+
+<ng-template #notFound>
+  <div class="details-container">
+    <h2>Student Not Found!</h2>
+    <a routerLink="/students" class="back-btn">
+      Back to Students
+    </a>
+  </div>
+</ng-template>
+
