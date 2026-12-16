@@ -1,30 +1,26 @@
 import { Employee } from "./employee";
 
-export class Manager extends Employee {     // named export
-  private teamMembers: Employee[] = [];
+export class Department {
 
-  constructor(
-    id: number,
-    name: string,
-    email: string,
-    salary: number,
-    department: string,
-    public bonus: number
-  ) {
-    super(id, name, email, salary, department, ["Leadership", "Planning"]);
-  }
+    employees: Employee[] = [];
 
-  addTeamMember(employee: Employee): void {
-    this.teamMembers.push(employee);
-  }
+    constructor(
+        public name: string,
+        public location: string
+    ) {}
 
-  getTeamSize(): number {
-    return this.teamMembers.length;
-  }
+    addEmployee(employee: Employee): void {
+        this.employees.push(employee);
+    }
 
-  getDetails(): string {
-    return `${super.getDetails()} | Role: Manager | Bonus: ${this.bonus} | Team size: ${this.getTeamSize()}`;
-  }
+    getHeadCount(): number {
+        return this.employees.length;
+    }
+
+    getTotalSalary(): number {
+        return this.employees.reduce(
+            (total, employee) => total + employee.salary,
+            0
+        );
+    }
 }
-
- export default Manager;                     // default export (in addition)

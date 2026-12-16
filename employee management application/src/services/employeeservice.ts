@@ -1,5 +1,5 @@
-import { Employee, Identifier, EmployeeStatus } from "../models/Employee";
-import { LogMethod } from "../decorators/LogMethod";
+import { Employee, Identifier, EmployeeStatus } from "../models/employee";
+import { LogMethod } from "../decorators/logmethod";
 
 export class EmployeeService {
   private employees: Employee[] = [];

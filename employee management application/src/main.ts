@@ -1,8 +1,8 @@
 import { Employee } from "./models/employee";
-import Department from "./models/department";   // default import
-import Manager from "./models/manager";          // default import
-import { Manager as Mgr } from "./models/Manager"; // named import (alias)
-import { EmployeeService } from "./services/employeeService";
+import { Department } from "./models/department";   // default import
+import {Manager} from "./models/manager";          // default import
+import { Manager as Mgr } from "./models/manager"; // named import (alias)
+import { EmployeeService } from "./services/employeeservice";
 
 // ---- Primitive types ----
 const companyName: string = "TechNova Solutions";
@@ -18,10 +18,10 @@ function formatCurrency(amount: number): string {
 }
 
 console.log(`\n===== ${company.name} | Departments: ${totalDepartments} | Hiring: ${company.hiring} =====\n`);
-
 const service = new EmployeeService();
-const itDept = new Department("IT", "Hyderabad");
-const hrDept = new Department("HR", "Vijayawada");
+
+const itDept = new Department ("it", "Hyderabad");
+const hrDept = new Department ("hr", "Vijayawada");
 
 // ---- Create employees ----
 const e1 = new Employee(101, "Ravi Kumar", "ravi@technova.com", 45000, "IT", ["TypeScript", "Node.js"], "9876543210");

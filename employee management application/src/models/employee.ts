@@ -1,6 +1,6 @@
 
-import { LogClass } from "../decorators/LogClass";
-import { Required } from "../decorators/Required";
+import { LogClass } from "../decorators/logclass";
+import { Required } from "../decorators/required";
 
 // Type aliases
 export type EmployeeStatus = "Active" | "OnLeave" | "Resigned";

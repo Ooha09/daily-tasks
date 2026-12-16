@@ -1,4 +1,4 @@
-import { Employee } from "./Employee";
+import { Employee } from "./employee";
 
 export class Manager extends Employee {     // named export
   private teamMembers: Employee[] = [];
