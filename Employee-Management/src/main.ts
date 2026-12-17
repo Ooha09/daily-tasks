@@ -1,11 +1,6 @@
-// Class decorator: runs when the class is defined.
+import { bootstrapApplication } from '@angular/platform-browser';
+import { appConfig } from './app/app.config';
+import { App } from './app/app';
 
-export const LogClass: ClassDecorator = (constructor) => {
-
-    console.log("[LogClass] Class decorated successfully.");
-
-    console.log(`[LogClass] Class name: ${constructor.name}`);
-
-};
-
-export default LogClass;
+bootstrapApplication(App, appConfig)
+  .catch((err) => console.error(err));

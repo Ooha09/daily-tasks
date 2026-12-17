@@ -1,0 +1,109 @@
+<div class="container mt-4 mb-5">
+
+  <h2 class="mb-3">Employee Dashboard</h2>
+
+  <div class="alert alert-success">
+    Welcome, {{ authService.getUser()?.name }}!
+    Have a productive day.
+  </div>
+
+  <div class="card shadow mb-4">
+
+    <div class="card-header bg-primary text-white">
+      <h5 class="mb-0">Employee Profile</h5>
+    </div>
+
+    <div class="card-body">
+
+      <p>
+        <strong>Employee ID:</strong>
+        {{ employee.employeeId }}
+      </p>
+
+      <p>
+        <strong>Name:</strong>
+        {{ employee.name }}
+      </p>
+
+      <p>
+        <strong>Email:</strong>
+        {{ employee.email }}
+      </p>
+
+      <p>
+        <strong>Department:</strong>
+        {{ employee.department }}
+      </p>
+
+      <p>
+        <strong>Designation:</strong>
+        {{ employee.designation }}
+      </p>
+
+    </div>
+
+  </div>
+
+  <h4 class="mb-3">Assigned Tasks</h4>
+
+  <div class="card shadow">
+
+    <div class="card-body">
+
+      <table class="table table-bordered">
+
+        <thead class="table-dark">
+          <tr>
+            <th>Task ID</th>
+            <th>Task Name</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let task of tasks">
+
+            <td>{{ task.id }}</td>
+
+            <td>{{ task.title }}</td>
+
+            <td [ngSwitch]="task.status">
+
+              <span
+                *ngSwitchCase="'Pending'"
+                class="badge bg-warning text-dark">
+                Pending
+              </span>
+
+              <span
+                *ngSwitchCase="'In Progress'"
+                class="badge bg-primary">
+                In Progress
+              </span>
+
+              <span
+                *ngSwitchCase="'Completed'"
+                class="badge bg-success">
+                Completed
+              </span>
+
+              <span
+                *ngSwitchDefault
+                class="badge bg-secondary">
+                Unknown
+              </span>
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>
