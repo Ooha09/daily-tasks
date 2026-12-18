@@ -1,0 +1,11 @@
+.container {
+  padding-bottom: 30px;
+}
+
+h2 {
+  color: #212529;
+}
+
+.form-select {
+  cursor: pointer;
+}

@@ -1,0 +1,27 @@
+.movie-card {
+  transition: transform 0.3s ease;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.movie-card:hover {
+  transform: translateY(-5px);
+}
+
+.movie-poster {
+  height: 250px;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 15px;
+}
+
+.card-title {
+  min-height: 45px;
+}
+
+pre {
+  white-space: pre-wrap;
+  font-size: 12px;
+}

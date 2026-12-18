@@ -1,0 +1,196 @@
+<div class="card movie-card h-100 shadow"
+     appMovieHighlight
+     [appTrendingMovie]="movie.rating">
+
+  <img
+    [src]="movie.poster"
+    class="card-img-top movie-poster"
+    [alt]="movie.name">
+
+  <div class="card-body">
+
+    <h5 class="card-title fw-bold">
+
+      {{ movie.name | uppercase }}
+
+    </h5>
+
+    <span
+      class="badge"
+      [ngClass]="{
+        'bg-success': movie.status === 'Now Showing',
+        'bg-warning text-dark': movie.status === 'Coming Soon',
+        'bg-danger': movie.status === 'Housefull'
+      }">
+
+      {{ movie.status }}
+
+    </span>
+
+    <p class="mt-2">
+
+      Language:
+      {{ movie.language | lowercase }}
+
+    </p>
+
+    <p>
+
+      Genre:
+      {{ movie.genre | titlecase }}
+
+    </p>
+
+    <p>
+
+      {{ movie.description | slice:0:100 }}
+
+    </p>
+
+    <p>
+
+      Release Date:
+      {{ movie.releaseDate | date:'dd-MM-yyyy' }}
+
+    </p>
+
+    <p>
+
+      Duration:
+      {{ movie.duration | movieDuration }}
+
+    </p>
+
+    <p>
+
+      Rating:
+
+      <span
+        [ngStyle]="{
+          'color':
+          movie.rating >= 8 ? 'green' :
+          movie.rating >= 5 ? 'orange' : 'red'
+        }">
+
+        {{ movie.rating | number:'1.1-1' }}/10
+
+      </span>
+
+    </p>
+
+    <p>
+
+      Original Price:
+
+      <span
+        [ngStyle]="{
+          'color': movie.discountPercentage > 0 ? 'green' : 'black'
+        }">
+
+        {{ movie.ticketPrice | currency:'INR':'symbol':'1.0-0' }}
+
+      </span>
+
+    </p>
+
+    <p>
+
+      Discount:
+      {{ movie.discountPercentage / 100 | percent }}
+
+    </p>
+
+    <h6 class="text-success">
+
+      Final Price:
+
+      {{ movie.ticketPrice | discount:movie.discountPercentage
+         | currency:'INR':'symbol':'1.0-0' }}
+
+    </h6>
+
+    <p>
+
+      Available Seats:
+      {{ movie.availableSeats }}
+
+    </p>
+
+    <div class="progress mb-3">
+
+      <div
+        class="progress-bar bg-success"
+        [style.width.%]="movie.availableSeats / 100 * 100">
+
+      </div>
+
+    </div>
+
+    <div [ngSwitch]="movie.status">
+
+      <p *ngSwitchCase="'Now Showing'" class="text-success">
+
+        Book Your Tickets
+
+      </p>
+
+      <p *ngSwitchCase="'Coming Soon'" class="text-warning">
+
+        Releasing Soon
+
+      </p>
+
+      <p *ngSwitchCase="'Housefull'" class="text-danger">
+
+        Tickets Unavailable
+
+      </p>
+
+    </div>
+
+    <button
+      class="btn btn-primary w-100"
+      *ngIf="movie.availableSeats > 0 &&
+             movie.status === 'Now Showing'"
+      (click)="bookTicket()">
+
+      Book Now
+
+    </button>
+
+    <p
+      class="text-danger fw-bold"
+      *ngIf="movie.availableSeats === 0">
+
+      Sold Out
+
+    </p>
+
+    <p
+      class="text-warning fw-bold"
+      *ngIf="movie.status === 'Coming Soon'">
+
+      Advance Booking Not Started
+
+    </p>
+
+    <button
+      class="btn btn-secondary w-100"
+      *ngIf="movie.status === 'Housefull'"
+      disabled>
+
+      Housefull
+
+    </button>
+
+    <details class="mt-3">
+
+      <summary>Debug Movie Information</summary>
+
+      <pre>{{ movie | json }}</pre>
+
+    </details>
+
+  </div>
+
+</div>

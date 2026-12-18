@@ -1,0 +1,66 @@
+
+<div class="container my-5">
+
+  <h2 class="text-center mb-4">Available Movies</h2>
+
+  <!-- Filters -->
+  <div class="row mb-4">
+
+    <div class="col-md-4 mb-3">
+      <label class="form-label fw-bold">Filter by Language</label>
+
+      <select class="form-select" [(ngModel)]="selectedLanguage">
+        <option *ngFor="let language of languages" [value]="language">
+          {{ language }}
+        </option>
+      </select>
+    </div>
+
+    <div class="col-md-4 mb-3">
+      <label class="form-label fw-bold">Filter by Status</label>
+
+      <select class="form-select" [(ngModel)]="selectedStatus">
+        <option *ngFor="let status of statuses" [value]="status">
+          {{ status }}
+        </option>
+      </select>
+    </div>
+
+    <div class="col-md-4 mb-3">
+      <label class="form-label fw-bold">Available Show Timings</label>
+
+      <select class="form-select">
+        <option *ngFor="let time of showTimings">
+          {{ time }}
+        </option>
+      </select>
+    </div>
+
+  </div>
+
+  <!-- Movie Cards -->
+  <div class="row">
+
+    <ng-container *ngIf="filteredMovies.length > 0; else noMovies">
+
+      <div class="col-lg-3 col-md-4 col-sm-6 mb-4"
+           *ngFor="let movie of filteredMovies">
+
+        <app-movie-card [movie]="movie"></app-movie-card>
+
+      </div>
+
+    </ng-container>
+
+    <!-- No Movies Message -->
+    <ng-template #noMovies>
+      <div class="col-12">
+        <div class="alert alert-warning text-center">
+          No Movies Found
+        </div>
+      </div>
+    </ng-template>
+
+  </div>
+
+</div>
