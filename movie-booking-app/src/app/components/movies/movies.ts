@@ -30,7 +30,7 @@ export class Movies {
     {
       id: 1,
       name: 'Pushpa 2',
-      poster: 'https://picsum.photos/seed/pushpa/400/600',
+      poster: 'https://images.moneycontrol.com/static-mcnews/2024/11/20241127060233_jdjdiwkjncjncc-2024-11-27T113221.102.jpg?impolicy=website&width=770&height=431',
       language: 'Telugu',
       genre: 'Action',
       description: 'An action drama following the journey of Pushpa Raj.',
@@ -46,7 +46,7 @@ export class Movies {
     {
       id: 2,
       name: 'Devara',
-      poster: 'https://picsum.photos/seed/devara/400/600',
+      poster: 'https://static.toiimg.com/photo/msid-113734788/113734788.jpg?31084',
       language: 'Telugu',
       genre: 'Action Drama',
       description: 'A powerful story set in a coastal village.',
@@ -62,7 +62,7 @@ export class Movies {
     {
       id: 3,
       name: 'RRR',
-      poster: 'https://picsum.photos/seed/rrr/400/600',
+      poster: 'https://cdn.gulte.com/wp-content/uploads/2022/03/RRR-Review.jpg',
       language: 'Telugu',
       genre: 'Action',
       description: 'An adventurous story about two legendary revolutionaries.',
@@ -78,7 +78,7 @@ export class Movies {
     {
       id: 4,
       name: 'Avengers Endgame',
-      poster: 'https://picsum.photos/seed/avengers/400/600',
+      poster: 'https://wallpapers.com/images/hd/dope-avengers-wallpaper-5veswnsxg1hv241m.jpg',
       language: 'English',
       genre: 'Superhero',
       description: 'The Avengers unite for their final battle to save the universe.',
@@ -94,7 +94,7 @@ export class Movies {
     {
       id: 5,
       name: 'Leo',
-      poster: 'https://picsum.photos/seed/leo/400/600',
+      poster: 'https://i.pinimg.com/originals/46/37/db/4637dbeccdf457d9086f4e19e3737863.jpg',
       language: 'Tamil',
       genre: 'Action Thriller',
       description: 'A cafe owner faces a mysterious past.',
@@ -110,7 +110,7 @@ export class Movies {
     {
       id: 6,
       name: 'Vikram',
-      poster: 'https://picsum.photos/seed/vikram/400/600',
+      poster: 'https://i.pinimg.com/originals/91/55/3c/91553c9fee4a66c3c2aa8f9aab8603a8.jpg',
       language: 'Tamil',
       genre: 'Action Thriller',
       description: 'A special agent investigates a dangerous criminal network.',
@@ -126,7 +126,7 @@ export class Movies {
     {
       id: 7,
       name: 'Kantara',
-      poster: 'https://picsum.photos/seed/kantara/400/600',
+      poster: 'https://www.cinejosh.com/newsimg/newsmainimg/kantara-2-getting-ready_b_2101231233.jpg',
       language: 'Kannada',
       genre: 'Adventure Drama',
       description: 'A village story connected with nature and tradition.',
@@ -142,7 +142,7 @@ export class Movies {
     {
       id: 8,
       name: 'Salaar',
-      poster: 'https://picsum.photos/seed/salaar/400/600',
+      poster: 'https://image.tmdb.org/t/p/w500/wjyUcWRVvXaZQ4iahA3TNvrsDls.jpg',
       language: 'Telugu',
       genre: 'Action',
       description: 'Two friends become part of a powerful kingdom.',
@@ -159,6 +159,9 @@ export class Movies {
 
   get filteredMovies(): Movie[] {
 
+
+
+    
     return this.movies.filter(movie => {
 
       const languageMatch =

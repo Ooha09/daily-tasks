@@ -1,0 +1,166 @@
+
+<div class="container py-4">
+
+  <h2 class="text-center fw-bold mb-4">
+    Explore TV Shows
+  </h2>
+
+  <!-- Search -->
+  <div class="row mb-4">
+
+    <div class="col-md-12">
+
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Search your favourite TV show..."
+        [(ngModel)]="searchText"
+        (ngModelChange)="searchShows()">
+
+    </div>
+
+  </div>
+
+  <!-- Filters -->
+  <div class="row g-3 mb-4">
+
+    <div class="col-md-3">
+
+      <select
+        class="form-select"
+        [(ngModel)]="selectedLanguage"
+        (ngModelChange)="applyFilters()">
+
+        <option value="">All Languages</option>
+        <option value="English">English</option>
+        <option value="Japanese">Japanese</option>
+        <option value="Korean">Korean</option>
+        <option value="Spanish">Spanish</option>
+
+      </select>
+
+    </div>
+
+    <div class="col-md-3">
+
+      <select
+        class="form-select"
+        [(ngModel)]="selectedGenre"
+        (ngModelChange)="applyFilters()">
+
+        <option value="">All Genres</option>
+        <option value="Drama">Drama</option>
+        <option value="Comedy">Comedy</option>
+        <option value="Action">Action</option>
+        <option value="Science-Fiction">Science-Fiction</option>
+        <option value="Thriller">Thriller</option>
+
+      </select>
+
+    </div>
+
+    <div class="col-md-3">
+
+      <select
+        class="form-select"
+        [(ngModel)]="selectedStatus"
+        (ngModelChange)="applyFilters()">
+
+        <option value="">All Status</option>
+        <option value="Running">Running</option>
+        <option value="Ended">Ended</option>
+        <option value="To Be Determined">To Be Determined</option>
+        <option value="In Development">In Development</option>
+
+      </select>
+
+    </div>
+
+    <div class="col-md-3">
+
+      <select
+        class="form-select"
+        [(ngModel)]="selectedRating"
+        (ngModelChange)="applyFilters()">
+
+        <option value="">All Ratings</option>
+        <option value="high">8 and Above</option>
+        <option value="medium">6 to Below 8</option>
+        <option value="low">Below 6</option>
+        <option value="unrated">Not Rated</option>
+
+      </select>
+
+    </div>
+
+  </div>
+
+  <div class="mb-3">
+
+    <button
+      class="btn btn-outline-secondary btn-sm"
+      (click)="resetFilters()">
+
+      Reset Filters
+
+    </button>
+
+  </div>
+
+  <!-- Loading Spinner -->
+  @if (loading) {
+
+    <div class="text-center my-5">
+
+      <div
+        class="spinner-border text-primary"
+        role="status">
+
+      </div>
+
+      <p class="mt-2">Loading TV shows...</p>
+
+    </div>
+
+  }
+
+  <!-- Error Message -->
+  @else if (errorMessage) {
+
+    <div class="alert alert-danger">
+      {{ errorMessage }}
+    </div>
+
+  }
+
+  <!-- No Shows -->
+  @else if (filteredShows.length === 0) {
+
+    <div class="alert alert-warning text-center">
+      No Shows Found
+    </div>
+
+  }
+
+  <!-- Show Cards -->
+  @else {
+
+    <div class="row g-4">
+
+      @for (show of filteredShows; track show.id) {
+
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+
+          <app-show-card
+            [show]="show">
+          </app-show-card>
+
+        </div>
+
+      }
+
+    </div>
+
+  }
+
+</div>

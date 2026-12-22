@@ -1,0 +1,33 @@
+.show-card {
+  border: none;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.2s;
+}
+
+.show-card:hover {
+  transform: translateY(-5px);
+}
+
+.show-image {
+  height: 260px;
+  width: 100%;
+  object-fit: cover;
+}
+
+.no-image {
+  height: 260px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #eeeeee;
+  color: #666666;
+}
+
+.card-title {
+  min-height: 28px;
+}
+
+.badge {
+  font-size: 12px;
+}

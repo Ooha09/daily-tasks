@@ -1,0 +1,24 @@
+.episode-image {
+  height: 220px;
+  width: 100%;
+  object-fit: cover;
+}
+
+.card {
+  border: none;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.no-image {
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eeeeee;
+  color: #666666;
+}
+
+.card-body p {
+  line-height: 1.5;
+}
