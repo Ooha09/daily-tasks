@@ -1,0 +1,14 @@
+
+.hospital-footer {
+  background-color: #17466e;
+  color: white;
+}
+
+.hospital-footer h4,
+.hospital-footer h5 {
+  font-weight: bold;
+}
+
+.hospital-footer p {
+  margin-bottom: 8px;
+}

@@ -1,0 +1,26 @@
+
+.summary-card {
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.total-card {
+  background-color: #e8f1ff;
+  color: #17466e;
+}
+
+.confirmed-card {
+  background-color: #e5f7eb;
+  color: #198754;
+}
+
+.cancelled-card {
+  background-color: #fdeaea;
+  color: #dc3545;
+}
+
+.summary-card h2 {
+  font-weight: bold;
+  margin-top: 10px;
+}

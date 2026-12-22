@@ -1,0 +1,18 @@
+
+.hospital-navbar {
+  background-color: #17466e;
+  padding: 14px 0;
+}
+
+.navbar-brand {
+  font-size: 22px;
+}
+
+.nav-link {
+  color: white;
+  margin-left: 15px;
+}
+
+.nav-link:hover {
+  color: #bde5ff;
+}
