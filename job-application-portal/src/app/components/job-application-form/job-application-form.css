@@ -1,0 +1,43 @@
+
+.card {
+  border: none;
+  border-radius: 10px;
+}
+
+.card-header {
+  padding: 15px 20px;
+}
+
+.card-body {
+  padding: 25px;
+}
+
+.form-label {
+  font-weight: 600;
+  color: #333;
+}
+
+.form-control,
+.form-select {
+  padding: 10px;
+}
+
+.project-box {
+  background-color: #f8faff;
+  border: 1px solid #dce5f2;
+  border-radius: 8px;
+}
+
+button {
+  font-weight: 500;
+}
+
+@media (max-width: 576px) {
+  .card-body {
+    padding: 15px;
+  }
+
+  .btn-lg {
+    margin-bottom: 10px;
+  }
+}

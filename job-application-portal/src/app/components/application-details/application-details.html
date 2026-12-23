@@ -1,0 +1,262 @@
+
+<div class="container py-4">
+
+  @if (application) {
+
+    <h2 class="text-center text-primary fw-bold mb-4">
+      Applicant Details
+    </h2>
+
+    <div class="card shadow-sm mb-4">
+
+      <div class="card-header bg-primary text-white">
+        <h4 class="mb-0">Personal Information</h4>
+      </div>
+
+      <div class="card-body">
+
+        <p>
+          <strong>Name:</strong>
+          {{ application.personalInformation.fullName }}
+        </p>
+
+        <p>
+          <strong>Email:</strong>
+          {{ application.personalInformation.email }}
+        </p>
+
+        <p>
+          <strong>Phone:</strong>
+          {{ application.personalInformation.phoneNumber }}
+        </p>
+
+        <p>
+          <strong>Date of Birth:</strong>
+          {{ application.personalInformation.dateOfBirth | date:'dd-MM-yyyy' }}
+        </p>
+
+        <p>
+          <strong>Gender:</strong>
+          {{ application.personalInformation.gender }}
+        </p>
+
+        <p>
+          <strong>Address:</strong>
+          {{ application.personalInformation.address }}
+        </p>
+
+        <p>
+          <strong>City:</strong>
+          {{ application.personalInformation.city }}
+        </p>
+
+        <p>
+          <strong>PIN Code:</strong>
+          {{ application.personalInformation.pinCode }}
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <div class="card shadow-sm mb-4">
+
+      <div class="card-header bg-primary text-white">
+        <h4 class="mb-0">Educational Information</h4>
+      </div>
+
+      <div class="card-body">
+
+        <p>
+          <strong>Qualification:</strong>
+          {{ application.educationalInformation.qualification }}
+        </p>
+
+        <p>
+          <strong>Specialization:</strong>
+          {{ application.educationalInformation.specialization }}
+        </p>
+
+        <p>
+          <strong>College:</strong>
+          {{ application.educationalInformation.collegeName }}
+        </p>
+
+        <p>
+          <strong>Graduation Year:</strong>
+          {{ application.educationalInformation.graduationYear }}
+        </p>
+
+        <p>
+          <strong>Percentage:</strong>
+          {{ application.educationalInformation.percentage }}%
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <div class="card shadow-sm mb-4">
+
+      <div class="card-header bg-primary text-white">
+        <h4 class="mb-0">Professional Information</h4>
+      </div>
+
+      <div class="card-body">
+
+        <p>
+          <strong>Job Role:</strong>
+          {{ application.professionalInformation.jobRole }}
+        </p>
+
+        <p>
+          <strong>Experience Type:</strong>
+          {{ application.professionalInformation.experienceType }}
+        </p>
+
+        @if (application.professionalInformation.experienceType === 'Experienced') {
+
+          <p>
+            <strong>Previous Company:</strong>
+            {{ application.professionalInformation.previousCompany }}
+          </p>
+
+          <p>
+            <strong>Years of Experience:</strong>
+            {{ application.professionalInformation.yearsOfExperience }}
+          </p>
+
+          <p>
+            <strong>Notice Period:</strong>
+            {{ application.professionalInformation.noticePeriod }}
+          </p>
+
+        }
+
+        <p>
+          <strong>Expected Salary:</strong>
+          {{ application.professionalInformation.expectedSalary | currency:'INR' }}
+        </p>
+
+        <p>
+          <strong>Preferred Location:</strong>
+          {{ application.professionalInformation.preferredLocation }}
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <div class="card shadow-sm mb-4">
+
+      <div class="card-header bg-primary text-white">
+        <h4 class="mb-0">Technical Skills</h4>
+      </div>
+
+      <div class="card-body">
+
+        @for (skill of application.skills; track $index) {
+
+          <div class="mb-3">
+
+            <span class="fw-bold">
+              {{ skill.skillName }}
+            </span>
+
+            <span class="badge bg-success ms-2">
+              {{ skill.proficiency }}
+            </span>
+
+          </div>
+
+        }
+
+      </div>
+
+    </div>
+
+
+    <div class="card shadow-sm mb-4">
+
+      <div class="card-header bg-primary text-white">
+        <h4 class="mb-0">Project Details</h4>
+      </div>
+
+      <div class="card-body">
+
+        @if (application.projects.length > 0) {
+
+          @for (project of application.projects; track $index) {
+
+            <div class="border rounded p-3 mb-3">
+
+              <h5>{{ project.projectTitle }}</h5>
+
+              <p>
+                <strong>Technologies:</strong>
+                {{ project.technologiesUsed }}
+              </p>
+
+              <p>
+                <strong>Description:</strong>
+                {{ project.projectDescription }}
+              </p>
+
+              @if (project.githubUrl) {
+
+                <p>
+                  <strong>GitHub:</strong>
+
+                  <a
+                    [href]="project.githubUrl"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                    View Repository
+
+                  </a>
+
+                </p>
+
+              }
+
+            </div>
+
+          }
+
+        } @else {
+
+          <p class="text-secondary">
+            No project details provided.
+          </p>
+
+        }
+
+      </div>
+
+    </div>
+
+    <div class="text-center mb-4">
+
+      <a routerLink="/applications" class="btn btn-primary">
+        Back to Applications
+      </a>
+
+    </div>
+
+  } @else {
+
+    <div class="alert alert-warning text-center">
+      <h4>Application Not Found</h4>
+
+      <a routerLink="/applications" class="btn btn-primary">
+        Back to Applications
+      </a>
+    </div>
+
+  }
+
+</div>

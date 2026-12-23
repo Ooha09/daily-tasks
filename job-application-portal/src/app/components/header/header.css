@@ -1,0 +1,14 @@
+
+.navbar-brand {
+  font-size: 23px;
+  letter-spacing: 0.5px;
+}
+
+.nav-link {
+  margin-left: 15px;
+  font-weight: 500;
+}
+
+.nav-link:hover {
+  color: #dbeafe;
+}

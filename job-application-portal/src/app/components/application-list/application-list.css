@@ -1,0 +1,22 @@
+
+.card {
+  border: none;
+  border-radius: 10px;
+  transition: 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}
+
+.card-body {
+  padding: 22px;
+}
+
+.badge {
+  font-size: 12px;
+}
+
+.btn {
+  font-size: 14px;
+}
