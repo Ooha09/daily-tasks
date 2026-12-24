@@ -1,0 +1,15 @@
+C:\Users\HP\OneDrive\Desktop\daily tasks\BankingManagement\obj\Debug\net10.0\BankingManagement.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\HP\OneDrive\Desktop\daily tasks\BankingManagement\obj\Debug\net10.0\BankingManagement.AssemblyInfoInputs.cache
+C:\Users\HP\OneDrive\Desktop\daily tasks\BankingManagement\obj\Debug\net10.0\BankingManagement.AssemblyInfo.cs
+C:\Users\HP\OneDrive\Desktop\daily tasks\BankingManagement\obj\Debug\net10.0\BankingManagement.csproj.CoreCompileInputs.cache
+C:\Users\HP\OneDrive\Desktop\daily tasks\BankingManagement\obj\Debug\net10.0\BankingManagement.sourcelink.json
+C:\Users\HP\OneDrive\Desktop\daily tasks\BankingManagement\bin\Debug\net10.0\BankingManagement.exe
+C:\Users\HP\OneDrive\Desktop\daily tasks\BankingManagement\bin\Debug\net10.0\BankingManagement.deps.json
+C:\Users\HP\OneDrive\Desktop\daily tasks\BankingManagement\bin\Debug\net10.0\BankingManagement.runtimeconfig.json
+C:\Users\HP\OneDrive\Desktop\daily tasks\BankingManagement\bin\Debug\net10.0\BankingManagement.dll
+C:\Users\HP\OneDrive\Desktop\daily tasks\BankingManagement\bin\Debug\net10.0\BankingManagement.pdb
+C:\Users\HP\OneDrive\Desktop\daily tasks\BankingManagement\obj\Debug\net10.0\BankingManagement.dll
+C:\Users\HP\OneDrive\Desktop\daily tasks\BankingManagement\obj\Debug\net10.0\refint\BankingManagement.dll
+C:\Users\HP\OneDrive\Desktop\daily tasks\BankingManagement\obj\Debug\net10.0\BankingManagement.pdb
+C:\Users\HP\OneDrive\Desktop\daily tasks\BankingManagement\obj\Debug\net10.0\BankingManagement.genruntimeconfig.cache
+C:\Users\HP\OneDrive\Desktop\daily tasks\BankingManagement\obj\Debug\net10.0\ref\BankingManagement.dll
