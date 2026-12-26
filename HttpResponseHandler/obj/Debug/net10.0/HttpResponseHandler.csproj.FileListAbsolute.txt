@@ -1,0 +1,15 @@
+C:\Users\HP\OneDrive\Desktop\daily tasks\HttpResponseHandler\bin\Debug\net10.0\HttpResponseHandler.exe
+C:\Users\HP\OneDrive\Desktop\daily tasks\HttpResponseHandler\bin\Debug\net10.0\HttpResponseHandler.deps.json
+C:\Users\HP\OneDrive\Desktop\daily tasks\HttpResponseHandler\bin\Debug\net10.0\HttpResponseHandler.runtimeconfig.json
+C:\Users\HP\OneDrive\Desktop\daily tasks\HttpResponseHandler\bin\Debug\net10.0\HttpResponseHandler.dll
+C:\Users\HP\OneDrive\Desktop\daily tasks\HttpResponseHandler\bin\Debug\net10.0\HttpResponseHandler.pdb
+C:\Users\HP\OneDrive\Desktop\daily tasks\HttpResponseHandler\obj\Debug\net10.0\HttpResponseHandler.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\HP\OneDrive\Desktop\daily tasks\HttpResponseHandler\obj\Debug\net10.0\HttpResponseHandler.AssemblyInfoInputs.cache
+C:\Users\HP\OneDrive\Desktop\daily tasks\HttpResponseHandler\obj\Debug\net10.0\HttpResponseHandler.AssemblyInfo.cs
+C:\Users\HP\OneDrive\Desktop\daily tasks\HttpResponseHandler\obj\Debug\net10.0\HttpResponseHandler.csproj.CoreCompileInputs.cache
+C:\Users\HP\OneDrive\Desktop\daily tasks\HttpResponseHandler\obj\Debug\net10.0\HttpResponseHandler.sourcelink.json
+C:\Users\HP\OneDrive\Desktop\daily tasks\HttpResponseHandler\obj\Debug\net10.0\HttpResponseHandler.dll
+C:\Users\HP\OneDrive\Desktop\daily tasks\HttpResponseHandler\obj\Debug\net10.0\refint\HttpResponseHandler.dll
+C:\Users\HP\OneDrive\Desktop\daily tasks\HttpResponseHandler\obj\Debug\net10.0\HttpResponseHandler.pdb
+C:\Users\HP\OneDrive\Desktop\daily tasks\HttpResponseHandler\obj\Debug\net10.0\HttpResponseHandler.genruntimeconfig.cache
+C:\Users\HP\OneDrive\Desktop\daily tasks\HttpResponseHandler\obj\Debug\net10.0\ref\HttpResponseHandler.dll
